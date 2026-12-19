@@ -4,20 +4,20 @@ export interface ChamberShapeParams {
   rx: number;
   ry: number;
   rz: number;
-  /** Thickness of myocardial wall for solid cutaway view */
+
   wallThickness: number;
-  /** Taper toward lower pole (apex) 0..1 */
+
   apexTaper?: number;
-  /** Horizontal X shift toward apex */
+
   apexShiftX?: number;
-  /** Forward Z shift toward apex */
+
   apexShiftZ?: number;
-  /** Flatten septal side: -1 flattens -X side (LV), +1 flattens +X side (RV) */
+
   septalFlattenSide?: -1 | 1 | 0;
-  /** Bulge outflow upward/forward (useful for RV conus arteriosus) */
+
   outflowShiftX?: number;
   outflowShiftZ?: number;
-  /** Angular arc to keep in cutaway mode (radians, 0 = +X, PI/2 = +Z front) */
+
   cutStart?: number;
   cutEnd?: number;
   uSegs?: number;
@@ -44,7 +44,7 @@ function evalChamberPoint(
   let z = sinU * sinV * rz;
   const y = cosV * ry;
 
-  // Organic asymmetric tapering toward cardiac apex (lower half)
+
   if (cosV < 0 && p.apexTaper) {
     const t = Math.abs(cosV);
     const taper = 1 - p.apexTaper * Math.pow(t, 1.3);
@@ -54,21 +54,20 @@ function evalChamberPoint(
     if (p.apexShiftZ) z += p.apexShiftZ * Math.pow(t, 1.35);
   }
 
-  // Subtle outflow shift on upper pole (e.g. RV conus)
+
   if (cosV > 0.25) {
     const tTop = (cosV - 0.25) / 0.75;
     if (p.outflowShiftX) x += p.outflowShiftX * tTop * tTop;
     if (p.outflowShiftZ) z += p.outflowShiftZ * tTop * tTop;
   }
 
-  // Flatten septal face so RV and LV nestle cleanly together
+
   if (p.septalFlattenSide === -1 && x < 0) {
     x *= 0.62;
   } else if (p.septalFlattenSide === 1 && x > 0) {
     x *= 0.68;
   }
 
-  // Slight organic surface undulation so it reads as living muscle
   const organic =
     1 + 0.03 * Math.sin(u * 3 + v * 2) + 0.02 * Math.cos(u * 2 - v * 3);
   x *= organic;
@@ -77,9 +76,7 @@ function evalChamberPoint(
   return target.set(x, y, z);
 }
 
-/**
- * Builds a closed solid 3D chamber geometry (external view).
- */
+
 export function createExternalChamberGeometry(
   params: ChamberShapeParams
 ): THREE.BufferGeometry {
@@ -121,16 +118,11 @@ export function createExternalChamberGeometry(
   return geo;
 }
 
-/**
- * Builds a watertight, thick-walled 3D cutaway chamber geometry (internal view),
- * with outer epicardial wall, inner endocardial cavity, and solid stitched cut rims.
- */
 export function createThickCutawayChamberGeometry(
   params: ChamberShapeParams
 ): THREE.BufferGeometry {
   const uSegs = params.uSegs ?? 34;
   const vSegs = params.vSegs ?? 28;
-  // Default cutaway removes front +Z arc (PI*0.12 .. PI*0.88), keeping posterior/lateral solid arc
   const uStart = params.cutStart ?? Math.PI * 0.88;
   const uEnd = params.cutEnd ?? Math.PI * 2.12;
   const vStart = 0.08;
