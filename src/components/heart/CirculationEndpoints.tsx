@@ -9,10 +9,6 @@ interface CirculationEndpointsProps {
   showLabels: boolean;
 }
 
-/**
- * 3D anatomical capillary-exchange nodes representing the Lungs (Stage 8)
- * and the Systemic Body Capillaries (Stages 1 & 15) around the heart.
- */
 export function CirculationEndpoints({
   activeStageStep,
   showLabels,
@@ -70,11 +66,10 @@ export function CirculationEndpoints({
         {showLabels && (
           <Html position={[0, 0.86, 0]} center distanceFactor={8.5}>
             <div
-              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${
-                lungsActive
+              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${lungsActive
                   ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
                   : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
-              }`}
+                }`}
             >
               Left Lung (O₂ Exchange)
             </div>
@@ -98,11 +93,10 @@ export function CirculationEndpoints({
         {showLabels && (
           <Html position={[0, 0.86, 0]} center distanceFactor={8.5}>
             <div
-              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${
-                lungsActive
+              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${lungsActive
                   ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
                   : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
-              }`}
+                }`}
             >
               Right Lung (O₂ Exchange)
             </div>
@@ -132,11 +126,10 @@ export function CirculationEndpoints({
         {showLabels && (
           <Html position={[0, -0.45, 0]} center distanceFactor={8.5}>
             <div
-              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${
-                bodyActive
+              className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${bodyActive
                   ? 'border-sky-400/80 bg-slate-950/90 text-sky-100 shadow-lg shadow-sky-500/25'
                   : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
-              }`}
+                }`}
             >
               Body (Systemic Capillaries)
             </div>

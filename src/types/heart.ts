@@ -34,8 +34,7 @@ export interface CirculationStage {
   relatedPart: HeartPartId | null;
   relatedValve?: ValveId;
   explanation: string;
-  /** Normalized progress range [start, end] along the full 0..1 circulation cycle */
   progressRange: [number, number];
-  /** 3D focal position for camera/marker reference */
+
   anchor: [number, number, number];
 }
