@@ -139,7 +139,6 @@ export function createThickCutawayChamberGeometry(
   const row = uSegs + 1;
   const outerCount = (vSegs + 1) * row;
 
-  // 1. Outer wall vertices
   for (let iv = 0; iv <= vSegs; iv++) {
     const v = vStart + (iv / vSegs) * (vEnd - vStart);
     for (let iu = 0; iu <= uSegs; iu++) {
@@ -150,7 +149,6 @@ export function createThickCutawayChamberGeometry(
     }
   }
 
-  // 2. Inner cavity vertices
   for (let iv = 0; iv <= vSegs; iv++) {
     const v = vStart + (iv / vSegs) * (vEnd - vStart);
     for (let iu = 0; iu <= uSegs; iu++) {
@@ -161,7 +159,7 @@ export function createThickCutawayChamberGeometry(
     }
   }
 
-  // Outer surface triangles (outward normals)
+
   for (let iv = 0; iv < vSegs; iv++) {
     for (let iu = 0; iu < uSegs; iu++) {
       const a = iv * row + iu;
@@ -185,14 +183,12 @@ export function createThickCutawayChamberGeometry(
     }
   }
 
-  // Helper to stitch cut rims cleanly as solid thickness faces
-  // Winding (a, b, c) produces normal (b - a) x (c - a)
   const addQuad = (a: number, b: number, c: number, d: number) => {
     indices.push(a, b, c);
     indices.push(b, d, c);
   };
 
-  // Left cut rim (iu = 0, outward normal points -u): (+v) x (-r)
+
   for (let iv = 0; iv < vSegs; iv++) {
     const o0 = iv * row;
     const o1 = (iv + 1) * row;
@@ -201,7 +197,6 @@ export function createThickCutawayChamberGeometry(
     addQuad(o0, o1, i0, i1);
   }
 
-  // Right cut rim (iu = uSegs, outward normal points +u): (-v) x (-r)
   for (let iv = 0; iv < vSegs; iv++) {
     const o0 = iv * row + uSegs;
     const o1 = (iv + 1) * row + uSegs;
