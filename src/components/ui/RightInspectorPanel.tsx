@@ -61,7 +61,6 @@ export function RightInspectorPanel({
   return (
     <aside className="z-10 flex w-full flex-col justify-between gap-4 overflow-y-auto border-t border-slate-800/80 bg-[#081124]/90 p-5 backdrop-blur-md lg:h-full lg:w-[360px] lg:shrink-0 lg:border-t-0 lg:border-l xl:w-[380px]">
       <div className="flex flex-col gap-4">
-        {/* Selected Heart Part */}
         <section className="rounded-2xl border border-slate-800 bg-slate-900/65 p-4">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
@@ -145,13 +144,12 @@ export function RightInspectorPanel({
           </div>
 
           <div
-            className={`rounded-xl border p-3.5 transition-colors ${
-              currentStage.oxygenState === 'deoxygenated'
+            className={`rounded-xl border p-3.5 transition-colors ${currentStage.oxygenState === 'deoxygenated'
                 ? 'border-blue-500/40 bg-blue-950/35'
                 : currentStage.oxygenState === 'gas-exchange'
                   ? 'border-purple-500/40 bg-purple-950/35'
                   : 'border-rose-500/40 bg-rose-950/35'
-            }`}
+              }`}
           >
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-sm font-bold text-slate-50">
@@ -201,9 +199,8 @@ export function RightInspectorPanel({
                   type="button"
                   title={`${stage.step}. ${stage.title}`}
                   onClick={() => onJumpToStage(midProgress, stage.relatedPart)}
-                  className={`h-2 flex-1 cursor-pointer rounded-full transition-all ${colorClass} ${
-                    isActive ? 'scale-y-125' : ''
-                  }`}
+                  className={`h-2 flex-1 cursor-pointer rounded-full transition-all ${colorClass} ${isActive ? 'scale-y-125' : ''
+                    }`}
                 />
               );
             })}

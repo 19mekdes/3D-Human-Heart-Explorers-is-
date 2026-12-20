@@ -75,11 +75,10 @@ export function BottomControlBar({
           <button
             type="button"
             onClick={onToggleSlowMotion}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
-              isSlowMotion
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${isSlowMotion
                 ? 'border-amber-400/70 bg-amber-500/20 text-amber-200 shadow-sm shadow-amber-500/15'
                 : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-slate-100'
-            }`}
+              }`}
             title="Toggle slow-motion mode to study valve motion and flow"
           >
             <Timer className="h-3.5 w-3.5" />
@@ -110,10 +109,8 @@ export function BottomControlBar({
             {speed.toFixed(2).replace(/\.00$/, '.0')}x
           </span>
         </div>
-
-        {/* Right: View Mode, Labels, Reset Camera */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* View Mode Segmented Selector */}
+
           <div
             role="group"
             aria-label="Heart view mode"
@@ -122,11 +119,10 @@ export function BottomControlBar({
             <button
               type="button"
               onClick={() => onViewModeChange('external')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
-                viewMode === 'external'
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${viewMode === 'external'
                   ? 'bg-rose-500/20 text-rose-200 border border-rose-500/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+                }`}
             >
               <Eye className="h-3.5 w-3.5" />
               External
@@ -134,11 +130,10 @@ export function BottomControlBar({
             <button
               type="button"
               onClick={() => onViewModeChange('internal')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
-                viewMode === 'internal'
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${viewMode === 'internal'
                   ? 'bg-sky-500/20 text-sky-200 border border-sky-500/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+                }`}
             >
               <Eye className="h-3.5 w-3.5" />
               Internal
@@ -148,11 +143,10 @@ export function BottomControlBar({
           <button
             type="button"
             onClick={onToggleLabels}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
-              showLabels
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${showLabels
                 ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                 : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-slate-100'
-            }`}
+              }`}
           >
             <Tag className="h-3.5 w-3.5" />
             {showLabels ? 'Hide Labels' : 'Show Labels'}
