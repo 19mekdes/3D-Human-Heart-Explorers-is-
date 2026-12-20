@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 
 export interface CardiacCycleState {
-  phase: number; // 0..1
-  atrialContraction: number; // 0..1
-  ventricularContraction: number; // 0..1
-  vesselPulse: number; // 0..1
-  avValveOpen: number; // 0..1 (Tricuspid & Mitral)
-  semilunarValveOpen: number; // 0..1 (Pulmonary & Aortic)
+  phase: number;
+  atrialContraction: number;
+  ventricularContraction: number;
+  vesselPulse: number;
+  avValveOpen: number;
+  semilunarValveOpen: number;
   phaseName: 'Atrial Systole' | 'Ventricular Systole' | 'Cardiac Diastole';
 }
 
@@ -20,12 +20,6 @@ function smoothPulse(x: number, start: number, peak: number, end: number): numbe
   return Math.cos((t * Math.PI) / 2);
 }
 
-/**
- * Computes physiologically accurate cardiac cycle mechanics for phase in [0, 1).
- * 0.00 - 0.16: Atrial systole (active filling)
- * 0.16 - 0.46: Ventricular systole (ejection through pulmonary & aortic valves)
- * 0.46 - 1.00: Ventricular & atrial diastole (relaxation & passive filling)
- */
 export function computeCardiacCycle(rawPhase: number): CardiacCycleState {
   const phase = ((rawPhase % 1) + 1) % 1;
 
@@ -33,19 +27,16 @@ export function computeCardiacCycle(rawPhase: number): CardiacCycleState {
   const ventricularContraction = smoothPulse(phase, 0.16, 0.29, 0.47);
   const vesselPulse = smoothPulse(phase, 0.21, 0.34, 0.56);
 
-  // AV valves (Tricuspid & Mitral) open during diastole and atrial systole, snap shut during ventricular systole
   let avValveOpen = 0;
   if (phase < 0.16) {
     avValveOpen = 0.85 + 0.15 * atrialContraction;
   } else if (phase < 0.46) {
-    // Rapid closure at onset of ventricular systole
+
     avValveOpen = Math.max(0, 1 - (phase - 0.16) / 0.05) * 0.5;
   } else {
-    // Passive ventricular filling in diastole
+
     avValveOpen = Math.min(1, (phase - 0.46) / 0.14) * 0.78;
   }
-
-  // Semilunar valves (Pulmonary & Aortic) open strictly during ventricular ejection
   const semilunarValveOpen = smoothPulse(phase, 0.19, 0.28, 0.45);
 
   let phaseName: CardiacCycleState['phaseName'] = 'Cardiac Diastole';
@@ -66,17 +57,14 @@ export function computeCardiacCycle(rawPhase: number): CardiacCycleState {
   };
 }
 
-/**
- * Primary closed-loop anatomical pathway passing sequentially through all 15 circulation stages.
- */
 export const PRIMARY_CIRCULATION_POINTS: THREE.Vector3[] = [
-  // Stage 1: Body (Systemic Capillaries)
+
   new THREE.Vector3(0.0, -2.35, -0.25),
   new THREE.Vector3(-0.65, -2.15, -0.35),
-  // Stage 2: Inferior Vena Cava ascending to Right Atrium
+
   new THREE.Vector3(-0.92, -1.25, -0.32),
   new THREE.Vector3(-0.88, -0.25, -0.16),
-  // Stage 3: Right Atrium
+
   new THREE.Vector3(-0.85, 0.48, 0.14),
   // Stage 4: Tricuspid Valve
   new THREE.Vector3(-0.62, -0.02, 0.24),
@@ -119,10 +107,6 @@ export const PRIMARY_CIRCULATION_CURVE = new THREE.CatmullRomCurve3(
   0.45
 );
 
-/**
- * Secondary parallel branches so Superior Vena Cava and the Right Lung loop
- * also show continuous animated blood flow.
- */
 export const SVC_RETURN_CURVE = new THREE.CatmullRomCurve3(
   [
     new THREE.Vector3(0.22, 2.35, -0.05),
