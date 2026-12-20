@@ -18,7 +18,7 @@ interface SingleValveProps {
   rotation: [number, number, number];
   radius: number;
   leaflets: 2 | 3;
-  direction: 1 | -1; // 1 = opens downward (AV), -1 = opens upward (Semilunar)
+  direction: 1 | -1;
   isAV: boolean;
   cycleRef: React.MutableRefObject<CardiacCycleState>;
   isHighlighted: boolean;
@@ -49,7 +49,6 @@ function AnatomicalValve({
       ? cycleRef.current.avValveOpen
       : cycleRef.current.semilunarValveOpen;
 
-    // Angle in radians: closed ~0.08 rad, open ~0.95 rad
     const swingAngle = (0.06 + openAmount * 0.92) * direction;
 
     leafletRefs.current.forEach((group) => {
@@ -154,7 +153,7 @@ export function HeartValves({
 
   return (
     <group name="heart-valves-group">
-      {/* 1. Tricuspid Valve (Right Atrium -> Right Ventricle, 3 leaflets) */}
+
       <AnatomicalValve
         position={[-0.62, -0.02, 0.24]}
         rotation={[0.18, 0, 0.32]}

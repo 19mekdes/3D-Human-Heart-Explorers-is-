@@ -171,7 +171,6 @@ export function createThickCutawayChamberGeometry(
     }
   }
 
-  // Inner surface triangles (inward normals facing cavity)
   for (let iv = 0; iv < vSegs; iv++) {
     for (let iu = 0; iu < uSegs; iu++) {
       const a = outerCount + iv * row + iu;
@@ -205,7 +204,6 @@ export function createThickCutawayChamberGeometry(
     addQuad(o1, o0, i1, i0);
   }
 
-  // Top orifice rim (iv = 0, outward normal points -v / +Y): (-r) x (+u)
   for (let iu = 0; iu < uSegs; iu++) {
     const o0 = iu;
     const o1 = iu + 1;
@@ -231,9 +229,7 @@ export function createThickCutawayChamberGeometry(
   return geo;
 }
 
-/**
- * Builds an anatomical 3D lung lobe geometry (tapered apex, broader concave base).
- */
+
 export function createLungGeometry(side: 'left' | 'right'): THREE.BufferGeometry {
   const geo = new THREE.SphereGeometry(1, 28, 24);
   const pos = geo.attributes.position;
@@ -242,7 +238,7 @@ export function createLungGeometry(side: 'left' | 'right'): THREE.BufferGeometry
 
   for (let i = 0; i < pos.count; i++) {
     v.fromBufferAttribute(pos, i);
-    // Narrow top apex, broader base, concave medial cardiac notch
+
     const yNorm = v.y; // -1..1
     const apexFactor = yNorm > 0 ? 1 - 0.52 * Math.pow(yNorm, 1.4) : 1 + 0.12 * Math.abs(yNorm);
 
@@ -250,12 +246,11 @@ export function createLungGeometry(side: 'left' | 'right'): THREE.BufferGeometry
     let y = v.y * 0.72;
     let z = v.z * 0.46 * apexFactor;
 
-    // Slightly flatten bottom diaphragmatic base
     if (y < -0.5) {
       y = -0.5 + (y + 0.5) * 0.35;
     }
 
-    // Cardiac notch indentation on medial side facing heart
+
     if (x * sign < 0) {
       x *= 0.68;
       if (side === 'left' && y < 0.1) {
