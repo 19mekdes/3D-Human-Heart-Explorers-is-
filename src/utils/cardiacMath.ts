@@ -135,13 +135,6 @@ const BLUE_BLOOD = new THREE.Color('#3b82f6');
 const CYAN_EXCHANGE = new THREE.Color('#a855f7');
 const RED_BLOOD = new THREE.Color('#ef4444');
 
-/**
- * Returns blood color along the primary loop t in [0, 1):
- * 0.00 - 0.475: Blue (oxygen-poor)
- * 0.475 - 0.555: Smooth oxygenation transition at the Lungs
- * 0.555 - 0.965: Red (oxygen-rich)
- * 0.965 - 1.000: Smooth capillary deoxygenation transition at the Body
- */
 export function getBloodColorAtProgress(t: number, target = new THREE.Color()): THREE.Color {
   const p = ((t % 1) + 1) % 1;
   if (p < 0.475) {
