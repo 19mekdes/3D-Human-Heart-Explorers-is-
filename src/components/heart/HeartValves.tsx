@@ -168,8 +168,6 @@ export function HeartValves({
         onPointerOver={handleOver}
         onPointerOut={handleOut}
       />
-
-      {/* 2. Pulmonary Valve (Right Ventricle -> Pulmonary Artery, 3 semilunar cusps) */}
       <AnatomicalValve
         position={[-0.2, 0.36, 0.4]}
         rotation={[-0.22, 0, -0.18]}
@@ -184,8 +182,6 @@ export function HeartValves({
         onPointerOver={handleOver}
         onPointerOut={handleOut}
       />
-
-      {/* 3. Mitral / Bicuspid Valve (Left Atrium -> Left Ventricle, 2 leaflets) */}
       <AnatomicalValve
         position={[0.6, 0.04, -0.02]}
         rotation={[0.12, 0, -0.28]}
@@ -200,8 +196,6 @@ export function HeartValves({
         onPointerOver={handleOver}
         onPointerOut={handleOut}
       />
-
-      {/* 4. Aortic Valve (Left Ventricle -> Aorta, 3 semilunar cusps) */}
       <AnatomicalValve
         position={[0.12, 0.25, 0.08]}
         rotation={[-0.1, 0, 0.14]}
