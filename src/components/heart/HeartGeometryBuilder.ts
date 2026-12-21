@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-
 export interface ChamberShapeParams {
   rx: number;
   ry: number;
@@ -211,8 +210,6 @@ export function createThickCutawayChamberGeometry(
     const i1 = outerCount + o1;
     addQuad(o0, i0, o1, i1);
   }
-
-  // Bottom rim (iv = vSegs, outward normal points +v / -Y): (+u) x (-r)
   for (let iu = 0; iu < uSegs; iu++) {
     const o0 = vSegs * row + iu;
     const o1 = o0 + 1;
