@@ -44,7 +44,6 @@ export function BloodFlowSystem({
   const whiteColor = useMemo(() => new THREE.Color('#ffffff'), []);
   const tempQuat = useMemo(() => new THREE.Quaternion(), []);
 
-  // Subtle flow pathway guide tube geometries
   const guideTubes = useMemo(() => {
     const primaryGeo = new THREE.TubeGeometry(
       PRIMARY_CIRCULATION_CURVE,
@@ -75,15 +74,12 @@ export function BloodFlowSystem({
   useFrame(({ clock }) => {
     const baseOffset = flowProgressRef.current;
     const pulse = 1 + Math.sin(clock.getElapsedTime() * 5) * 0.14;
-
-    // 1. Primary 15-stage closed loop particles
     if (primaryMeshRef.current) {
       for (let i = 0; i < PRIMARY_PARTICLE_COUNT; i++) {
         const t = (i / PRIMARY_PARTICLE_COUNT + baseOffset) % 1;
         PRIMARY_CIRCULATION_CURVE.getPointAt(t, tempPos);
         dummy.position.copy(tempPos);
 
-        // Subtle organic jitter perpendicular to flow
         const wobble = Math.sin(i * 2.7 + baseOffset * 40) * 0.022;
         dummy.position.x += wobble;
         dummy.position.z += Math.cos(i * 1.9 + baseOffset * 30) * 0.018;
@@ -103,7 +99,6 @@ export function BloodFlowSystem({
       }
     }
 
-    // 2. Superior Vena Cava tributary particles (always oxygen-poor blue)
     if (svcMeshRef.current) {
       for (let i = 0; i < SVC_PARTICLE_COUNT; i++) {
         const t = (i / SVC_PARTICLE_COUNT + baseOffset * 2.4) % 1;
@@ -121,7 +116,6 @@ export function BloodFlowSystem({
       }
     }
 
-    // 3. Right Lung branch particles (blue -> oxygenation at t=0.5 -> red)
     if (rightLungMeshRef.current) {
       for (let i = 0; i < RIGHT_LUNG_PARTICLE_COUNT; i++) {
         const t = (i / RIGHT_LUNG_PARTICLE_COUNT + baseOffset * 1.8) % 1;
@@ -146,8 +140,6 @@ export function BloodFlowSystem({
         rightLungMeshRef.current.instanceColor.needsUpdate = true;
       }
     }
-
-    // 4. Directional 3D Flow Arrows along primary loop
     if (arrowMeshRef.current) {
       for (let i = 0; i < PRIMARY_ARROW_COUNT; i++) {
         const t = (i / PRIMARY_ARROW_COUNT + baseOffset * 0.6) % 1;
@@ -199,8 +191,6 @@ export function BloodFlowSystem({
         secArrowMeshRef.current.instanceColor.needsUpdate = true;
       }
     }
-
-    // 6. Lead Blood Bolus Tracer (marks the active Stage 1..15)
     PRIMARY_CIRCULATION_CURVE.getPointAt(baseOffset % 1, tempPos);
     getBloodColorAtProgress(baseOffset % 1, tempColor);
 

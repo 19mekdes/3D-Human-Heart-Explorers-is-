@@ -50,7 +50,7 @@ export function CirculationEndpoints({
 
   return (
     <group name="circulation-endpoints">
-      {/* Left Lung 3D Lobe */}
+
       <group position={[2.28, 0.86, -0.35]}>
         <mesh ref={leftLungRef} geometry={leftLungGeo}>
           <meshPhysicalMaterial
@@ -67,8 +67,8 @@ export function CirculationEndpoints({
           <Html position={[0, 0.86, 0]} center distanceFactor={8.5}>
             <div
               className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${lungsActive
-                  ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
-                  : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
+                ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
+                : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
                 }`}
             >
               Left Lung (O₂ Exchange)
@@ -77,7 +77,6 @@ export function CirculationEndpoints({
         )}
       </group>
 
-      {/* Right Lung 3D Lobe */}
       <group position={[-2.28, 0.86, -0.4]}>
         <mesh ref={rightLungRef} geometry={rightLungGeo}>
           <meshPhysicalMaterial
@@ -94,8 +93,8 @@ export function CirculationEndpoints({
           <Html position={[0, 0.86, 0]} center distanceFactor={8.5}>
             <div
               className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${lungsActive
-                  ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
-                  : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
+                ? 'border-purple-400/80 bg-purple-950/85 text-purple-100 shadow-lg shadow-purple-500/25'
+                : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
                 }`}
             >
               Right Lung (O₂ Exchange)
@@ -104,7 +103,7 @@ export function CirculationEndpoints({
         )}
       </group>
 
-      {/* Body (Systemic Capillary Bed) Node */}
+
       <group position={[0, -2.35, -0.28]}>
         <mesh ref={bodyRef}>
           <sphereGeometry args={[0.36, 24, 24]} />
@@ -127,8 +126,8 @@ export function CirculationEndpoints({
           <Html position={[0, -0.45, 0]} center distanceFactor={8.5}>
             <div
               className={`pointer-events-none select-none rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all ${bodyActive
-                  ? 'border-sky-400/80 bg-slate-950/90 text-sky-100 shadow-lg shadow-sky-500/25'
-                  : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
+                ? 'border-sky-400/80 bg-slate-950/90 text-sky-100 shadow-lg shadow-sky-500/25'
+                : 'border-slate-600/60 bg-slate-900/75 text-slate-300'
                 }`}
             >
               Body (Systemic Capillaries)
