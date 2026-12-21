@@ -91,7 +91,6 @@ export function HeartModel({
     const laOuter = createExternalChamberGeometry(laParams);
     const laCut = createThickCutawayChamberGeometry(laParams);
 
-    // Great Vessel Curves
     const aortaCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.12, 0.18, 0.08),
       new THREE.Vector3(0.06, 0.92, 0.16),
@@ -103,7 +102,6 @@ export function HeartModel({
     ]);
     const aortaGeo = new THREE.TubeGeometry(aortaCurve, 64, 0.21, 22, false);
 
-    // Three aortic arch branches
     const brachioGeo = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.02, 1.54, 0.06),
@@ -173,7 +171,6 @@ export function HeartModel({
       false
     );
 
-    // Superior & Inferior Vena Cava
     const svcGeo = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(-0.88, 0.75, 0.08),
@@ -218,7 +215,6 @@ export function HeartModel({
       false
     );
 
-    // Four Pulmonary Veins
     const pvLeftSup = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.92, 0.62, -0.18),
@@ -502,8 +498,6 @@ export function HeartModel({
           </mesh>
         )}
       </group>
-
-      {/* ================= RIGHT VENTRICLE ================= */}
       <group
         ref={rightVentricleRef}
         position={[-0.34, -0.54, 0.24]}
@@ -560,7 +554,6 @@ export function HeartModel({
             clearcoatRoughness={0.2}
           />
         </mesh>
-        {/* Papillary muscles inside Left Ventricle (Internal View) */}
         {isInternal && (
           <group position={[0.05, -0.44, -0.04]}>
             <mesh position={[-0.1, 0.02, -0.05]} rotation={[0.1, 0, 0.15]}>
@@ -575,7 +568,6 @@ export function HeartModel({
         )}
       </group>
 
-      {/* ================= INTERVENTRICULAR & INTERATRIAL SEPTUM (Internal View) ================= */}
       {isInternal && (
         <group name="cardiac-septum">
           <mesh position={[0.02, -0.58, 0.12]} rotation={[0.04, 0, 0.16]}>
@@ -600,8 +592,6 @@ export function HeartModel({
           </mesh>
         </group>
       )}
-
-      {/* ================= EPICARDIAL CORONARY VESSELS (External View) ================= */}
       {!isInternal && (
         <group ref={coronaryRef} name="coronary-arteries">
           <mesh geometry={geometries.ladGeo}>
@@ -641,8 +631,6 @@ export function HeartModel({
           </mesh>
         </group>
       )}
-
-      {/* ================= AORTA ================= */}
       <group ref={aortaRef} {...makeHandlers('aorta')}>
         <mesh geometry={geometries.aortaGeo} castShadow receiveShadow>
           <meshPhysicalMaterial
@@ -684,8 +672,6 @@ export function HeartModel({
           />
         </mesh>
       </group>
-
-      {/* ================= PULMONARY ARTERY ================= */}
       <group ref={pulmonaryArteryRef} {...makeHandlers('pulmonary-artery')}>
         <mesh geometry={geometries.pulmTrunkGeo} castShadow receiveShadow>
           <meshPhysicalMaterial
@@ -718,8 +704,6 @@ export function HeartModel({
           />
         </mesh>
       </group>
-
-      {/* ================= SUPERIOR & INFERIOR VENA CAVA ================= */}
       <group {...makeHandlers('vena-cava')}>
         <mesh geometry={geometries.svcGeo} castShadow receiveShadow>
           <meshPhysicalMaterial
@@ -764,8 +748,6 @@ export function HeartModel({
           />
         </mesh>
       </group>
-
-      {/* ================= PULMONARY VEINS ================= */}
       <group {...makeHandlers('pulmonary-veins')}>
         {[
           geometries.pvLeftSup,
@@ -784,8 +766,6 @@ export function HeartModel({
           </mesh>
         ))}
       </group>
-
-      {/* ================= ANIMATED HEART VALVES ================= */}
       <HeartValves
         cycleRef={cycleRef}
         selectedPart={selectedPart}
