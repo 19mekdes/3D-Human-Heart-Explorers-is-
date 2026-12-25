@@ -103,7 +103,7 @@ function SceneController({
     const delta = Math.min(rawDelta, 0.05);
 
     if (isPlaying) {
-      // Base rate: 72 BPM = 1.2 beats/sec
+   
       rawBeatPhaseRef.current =
         (rawBeatPhaseRef.current + delta * 1.2 * effectiveSpeed) % 1;
       cycleRef.current = computeCardiacCycle(rawBeatPhaseRef.current);
@@ -112,8 +112,6 @@ function SceneController({
         lastPhaseNameRef.current = cycleRef.current.phaseName;
         onPhaseNameChange(cycleRef.current.phaseName);
       }
-
-      // Full 15-stage loop takes ~20s at 1.0x speed so learners can track every stage
       flowProgressRef.current =
         (flowProgressRef.current + delta * 0.05 * effectiveSpeed) % 1;
       const stage = getStageForProgress(flowProgressRef.current);
@@ -123,7 +121,6 @@ function SceneController({
       }
     }
 
-    // Smooth camera reset interpolation
     if (isResettingCameraRef.current && controlsRef.current) {
       camera.position.lerp(home, 0.12);
       controlsRef.current.target.lerp(DEFAULT_TARGET, 0.12);

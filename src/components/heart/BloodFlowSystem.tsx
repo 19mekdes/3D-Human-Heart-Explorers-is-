@@ -162,7 +162,6 @@ export function BloodFlowSystem({
       }
     }
 
-    // 5. Secondary Arrows along SVC & Right Lung branch
     if (secArrowMeshRef.current) {
       for (let i = 0; i < SECONDARY_ARROW_COUNT; i++) {
         const isSvc = i < 2;

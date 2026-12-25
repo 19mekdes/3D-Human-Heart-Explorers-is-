@@ -61,42 +61,28 @@ export const PRIMARY_CIRCULATION_POINTS: THREE.Vector3[] = [
 
   new THREE.Vector3(0.0, -2.35, -0.25),
   new THREE.Vector3(-0.65, -2.15, -0.35),
-
   new THREE.Vector3(-0.92, -1.25, -0.32),
   new THREE.Vector3(-0.88, -0.25, -0.16),
-
   new THREE.Vector3(-0.85, 0.48, 0.14),
-  // Stage 4: Tricuspid Valve
   new THREE.Vector3(-0.62, -0.02, 0.24),
-  // Stage 5: Right Ventricle
   new THREE.Vector3(-0.38, -0.68, 0.36),
   new THREE.Vector3(-0.28, -0.22, 0.40),
-  // Stage 6: Pulmonary Valve
   new THREE.Vector3(-0.20, 0.36, 0.40),
-  // Stage 7: Pulmonary Artery (trunk -> left pulmonary branch)
   new THREE.Vector3(-0.04, 1.05, 0.18),
   new THREE.Vector3(0.55, 1.18, -0.08),
   new THREE.Vector3(1.45, 1.08, -0.26),
-  // Stage 8: Lungs (Left Lung capillary bed)
   new THREE.Vector3(2.22, 0.86, -0.34),
-  // Stage 9: Pulmonary Veins
   new THREE.Vector3(1.52, 0.66, -0.24),
-  // Stage 10: Left Atrium
   new THREE.Vector3(0.76, 0.54, -0.14),
-  // Stage 11: Mitral Valve
   new THREE.Vector3(0.60, 0.04, -0.02),
-  // Stage 12: Left Ventricle
   new THREE.Vector3(0.46, -0.78, 0.14),
   new THREE.Vector3(0.24, -0.32, 0.10),
-  // Stage 13: Aortic Valve
   new THREE.Vector3(0.12, 0.25, 0.08),
-  // Stage 14: Aorta (ascending -> arch -> descending)
   new THREE.Vector3(0.06, 1.15, 0.14),
   new THREE.Vector3(0.22, 1.72, -0.10),
   new THREE.Vector3(0.24, 1.15, -0.58),
   new THREE.Vector3(0.16, -0.35, -0.66),
   new THREE.Vector3(0.08, -1.65, -0.50),
-  // Stage 15: Back to Body
   new THREE.Vector3(0.04, -2.22, -0.35),
 ];
 

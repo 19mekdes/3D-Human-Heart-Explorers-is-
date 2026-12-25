@@ -431,7 +431,6 @@ export function HeartModel({
 
   return (
     <group name="anatomical-heart-root">
-      {/* ================= RIGHT ATRIUM ================= */}
       <group
         ref={rightAtriumRef}
         position={[-0.82, 0.46, 0.14]}
@@ -464,8 +463,6 @@ export function HeartModel({
           </mesh>
         )}
       </group>
-
-      {/* ================= LEFT ATRIUM ================= */}
       <group
         ref={leftAtriumRef}
         position={[0.74, 0.54, -0.14]}

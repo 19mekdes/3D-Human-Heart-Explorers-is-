@@ -1,9 +1,4 @@
 import * as THREE from 'three';
-
-/**
- * Generates a seamless procedural myocardial muscle-fiber bump map
- * so the 3D heart surface exhibits subtle organic striations and sheen.
- */
 export function createMyocardiumBumpTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
@@ -15,7 +10,6 @@ export function createMyocardiumBumpTexture(): THREE.CanvasTexture {
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, size, size);
 
-    // Subtle diagonal muscle fiber bundles
     for (let i = 0; i < 420; i++) {
       const y = Math.random() * size;
       const x = Math.random() * size;
@@ -36,7 +30,6 @@ export function createMyocardiumBumpTexture(): THREE.CanvasTexture {
       ctx.stroke();
     }
 
-    // Fine organic micro-grain
     for (let i = 0; i < 1200; i++) {
       const px = Math.random() * size;
       const py = Math.random() * size;

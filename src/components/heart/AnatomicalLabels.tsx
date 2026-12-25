@@ -38,11 +38,10 @@ export function AnatomicalLabels({
                 e.stopPropagation();
                 onSelect(part.id);
               }}
-              className={`group flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all duration-150 cursor-pointer ${
-                isSelected
+              className={`group flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition-all duration-150 cursor-pointer ${isSelected
                   ? 'border-amber-300/90 bg-slate-900/95 text-amber-100 shadow-lg shadow-amber-500/25 scale-105'
                   : 'border-slate-600/60 bg-slate-950/80 text-slate-200 hover:border-slate-400 hover:bg-slate-900/95'
-              }`}
+                }`}
             >
               <span className={`h-2 w-2 rounded-full ${dotColor}`} />
               <span>{part.name}</span>
