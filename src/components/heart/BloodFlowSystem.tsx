@@ -212,7 +212,6 @@ export function BloodFlowSystem({
 
   return (
     <group name="blood-flow-system">
-      {/* Subtle glowing pathway tracks */}
       <mesh geometry={guideTubes.primaryGeo}>
         <meshBasicMaterial
           color="#94a3b8"
@@ -237,8 +236,6 @@ export function BloodFlowSystem({
           depthWrite={false}
         />
       </mesh>
-
-      {/* Primary blood particles */}
       <instancedMesh
         ref={primaryMeshRef}
         args={[undefined, undefined, PRIMARY_PARTICLE_COUNT]}
@@ -247,8 +244,6 @@ export function BloodFlowSystem({
         <sphereGeometry args={[0.042, 10, 10]} />
         <meshBasicMaterial toneMapped={false} />
       </instancedMesh>
-
-      {/* SVC tributary particles */}
       <instancedMesh
         ref={svcMeshRef}
         args={[undefined, undefined, SVC_PARTICLE_COUNT]}
@@ -257,8 +252,6 @@ export function BloodFlowSystem({
         <sphereGeometry args={[0.036, 8, 8]} />
         <meshBasicMaterial toneMapped={false} />
       </instancedMesh>
-
-      {/* Right lung loop particles */}
       <instancedMesh
         ref={rightLungMeshRef}
         args={[undefined, undefined, RIGHT_LUNG_PARTICLE_COUNT]}
@@ -282,8 +275,6 @@ export function BloodFlowSystem({
           toneMapped={false}
         />
       </instancedMesh>
-
-      {/* Directional Arrows (SVC & Right Lung) */}
       <instancedMesh
         ref={secArrowMeshRef}
         args={[undefined, undefined, SECONDARY_ARROW_COUNT]}
@@ -297,8 +288,6 @@ export function BloodFlowSystem({
           toneMapped={false}
         />
       </instancedMesh>
-
-      {/* Active Stage Lead Tracer Beacon */}
       <mesh ref={leadTracerRef}>
         <sphereGeometry args={[0.088, 16, 16]} />
         <meshBasicMaterial toneMapped={false} />

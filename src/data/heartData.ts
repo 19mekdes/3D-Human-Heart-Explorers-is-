@@ -1,5 +1,4 @@
 import { CirculationStage, HeartPartId, HeartPartInfo } from '../types/heart';
-
 export const HEART_PARTS: Record<HeartPartId, HeartPartInfo> = {
   'right-atrium': {
     id: 'right-atrium',
