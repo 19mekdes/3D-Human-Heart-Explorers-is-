@@ -44,7 +44,6 @@
   background: rgba(148, 163, 184, 0.6);
 }
 
-/* Custom range input styling */
 input[type='range'].medical-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -75,6 +74,7 @@ input[type='range'].medical-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
   background: #7dd3fc;
 }
+
 .viewer-tool {
   padding: 10px;
   border-radius: 10px;
@@ -82,25 +82,58 @@ input[type='range'].medical-slider::-webkit-slider-thumb:hover {
   background: #101d33;
   cursor: pointer;
 }
-.viewer-tool:hover, .viewer-tool[aria-pressed=true] {
+
+.viewer-tool:hover,
+.viewer-tool[aria-pressed=true] {
   color: #7dd3fc;
   border-color: #38bdf8;
 }
-main.focused aside { display: none }
+
+main.focused aside {
+  display: none
+}
+
 @media (width < 64rem) {
-  main { display: contents !important }
-  main > div { order: 1 }
-  footer { order: 2 }
-  aside { order: 3 }
-  main.focused > div { height: 74svh }
+  main {
+    display: contents !important
+  }
+
+  main>div {
+    order: 1
+  }
+
+  footer {
+    order: 2
+  }
+
+  aside {
+    order: 3
+  }
+
+  main.focused>div {
+    height: 74svh
+  }
 }
+
 @media (width < 30rem) {
-  main > div > .pointer-events-none.top-3 { max-width: calc(100% - 110px) }
+  main>div>.pointer-events-none.top-3 {
+    max-width: calc(100% - 110px)
+  }
 }
-@media (width >= 64rem) {
-  main { min-height: 0 }
-  footer, header { flex-shrink: 0 }
+
+@media (width >=64rem) {
+  main {
+    min-height: 0
+  }
+
+  footer,
+  header {
+    flex-shrink: 0
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  button { transition: none !important }
+  button {
+    transition: none !important
+  }
 }
