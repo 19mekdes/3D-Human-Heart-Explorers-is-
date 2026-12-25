@@ -135,8 +135,6 @@ export function HeartModel({
       14,
       false
     );
-
-    // Pulmonary Trunk & Left/Right Branches
     const pulmTrunkGeo = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(-0.22, 0.28, 0.42),
@@ -261,8 +259,6 @@ export function HeartModel({
       14,
       false
     );
-
-    // Epicardial Coronary Arteries & Great Cardiac Vein hugging the 3D surface
     const ladGeo = new THREE.TubeGeometry(
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.08, 0.25, 0.42),
@@ -529,8 +525,6 @@ export function HeartModel({
           </group>
         )}
       </group>
-
-      {/* ================= LEFT VENTRICLE ================= */}
       <group
         ref={leftVentricleRef}
         position={[0.38, -0.62, 0.08]}

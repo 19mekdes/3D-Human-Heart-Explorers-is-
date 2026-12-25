@@ -70,15 +70,11 @@ function SceneController({
   const lastStageStepRef = useRef(1);
   const lastPhaseNameRef = useRef<CardiacCycleState['phaseName']>('Atrial Systole');
   const isResettingCameraRef = useRef(false);
-
-  // Trigger smooth camera reset
   useEffect(() => {
     if (resetCameraCounter > 0) {
       isResettingCameraRef.current = true;
     }
   }, [resetCameraCounter]);
-
-  // Restart blood flow to Stage 1 (Body)
   useEffect(() => {
     if (restartCounter > 0) {
       flowProgressRef.current = 0.005;
@@ -88,8 +84,6 @@ function SceneController({
       onStageStepChange(stage.step);
     }
   }, [restartCounter, flowProgressRef, onStageStepChange]);
-
-  // Jump to a specific circulation stage when clicked in the UI
   useEffect(() => {
     if (jumpProgressRequest) {
       flowProgressRef.current = jumpProgressRequest.progress;
@@ -103,7 +97,7 @@ function SceneController({
     const delta = Math.min(rawDelta, 0.05);
 
     if (isPlaying) {
-   
+
       rawBeatPhaseRef.current =
         (rawBeatPhaseRef.current + delta * 1.2 * effectiveSpeed) % 1;
       cycleRef.current = computeCardiacCycle(rawBeatPhaseRef.current);
@@ -207,8 +201,6 @@ export function HeartCanvas({
         color="#93c5fd"
       />
       <pointLight position={[0, -3.5, 3]} intensity={0.45} color="#fda4af" />
-
-      {/* Self-contained procedural environment reflections (no external CDN fetch) */}
       <Environment resolution={128}>
         <Lightformer
           form="rect"
@@ -275,8 +267,6 @@ export function HeartCanvas({
           onSelect={(part) => onSelectPart(part)}
         />
       </group>
-
-      {/* Subtle 3D Spatial Depth Base Ring */}
       <group position={[0, -2.85, -0.25]} rotation={[-Math.PI / 2, 0, 0]}>
         <mesh>
           <ringGeometry args={[1.65, 1.7, 64]} />
