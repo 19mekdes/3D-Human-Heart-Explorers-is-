@@ -81,21 +81,20 @@ export default function App() {
             onPhaseNameChange={setPhaseName}
           />
 
-          
+
           <div className="absolute right-3 top-3 z-20 flex gap-2">
-            <button title="Auto rotate" aria-pressed={rotate} onClick={() => setRotate(!rotate)} className="viewer-tool"><Rotate3D size={18}/></button>
-            <button title={focus ? "Show inspector" : "Expand model"} onClick={() => setFocus(!focus)} className="viewer-tool">{focus ? <Minimize2 size={18}/> : <Maximize2 size={18}/>}</button>
+            <button title="Auto rotate" aria-pressed={rotate} onClick={() => setRotate(!rotate)} className="viewer-tool"><Rotate3D size={18} /></button>
+            <button title={focus ? "Show inspector" : "Expand model"} onClick={() => setFocus(!focus)} className="viewer-tool">{focus ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>
           </div>
           <div className="pointer-events-none absolute top-3 left-3 z-10 sm:top-4 sm:left-4">
             <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700/70 bg-slate-950/75 px-3 py-1.5 backdrop-blur-md">
               <span
-                className={`h-2 w-2 rounded-full ${
-                  activeStage.oxygenState === 'deoxygenated'
-                    ? 'bg-blue-500'
-                    : activeStage.oxygenState === 'gas-exchange'
-                      ? 'bg-purple-400'
-                      : 'bg-rose-500'
-                }`}
+                className={`h-2 w-2 rounded-full ${activeStage.oxygenState === 'deoxygenated'
+                  ? 'bg-blue-500'
+                  : activeStage.oxygenState === 'gas-exchange'
+                    ? 'bg-purple-400'
+                    : 'bg-rose-500'
+                  }`}
               />
               <span className="font-mono-tech text-[11px] font-semibold text-slate-300">
                 {activeStage.step}/15
