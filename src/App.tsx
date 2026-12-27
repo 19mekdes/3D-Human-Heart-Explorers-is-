@@ -63,7 +63,6 @@ export default function App() {
       />
 
       <main className={`${focus ? "focused" : ""} flex flex-1 flex-col overflow-hidden lg:flex-row`}>
-        {/* Spacious Interactive 3D Viewport */}
         <div className="relative isolate overflow-hidden h-[58vh] min-h-[380px] lg:flex-1 bg-[radial-gradient(ellipse_at_center,_rgba(30,58,138,0.18)_0%,_rgba(6,12,26,1)_72%)] lg:h-full">
           <HeartCanvas autoRotate={rotate}
             isPlaying={isPlaying}
